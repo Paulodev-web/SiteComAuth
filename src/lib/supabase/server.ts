@@ -13,7 +13,7 @@ import { cookies } from "next/headers";
 /**
  * Retorna um cliente Supabase configurado para a requisição atual.
  * Em Server Components, às vezes não dá para *setar* cookie (Next pode lançar erro);
- * por isso o try/catch no setAll — o middleware já pode ter atualizado a sessão.
+ * por isso o try/catch no setAll — outra parte do pipeline já pode ter atualizado a sessão.
  */
 export async function createClient() {
   const cookieStore = await cookies();
@@ -37,7 +37,7 @@ export async function createClient() {
               cookieStore.set(name, value, options),
             );
           } catch {
-            // Server Component — pode não poder gravar cookie; middleware pode já ter atualizado.
+            // Server Component — pode não poder gravar cookie; rota anterior pode já ter atualizado.
           }
         },
       },

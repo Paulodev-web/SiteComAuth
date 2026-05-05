@@ -1,5 +1,5 @@
 /**
- * Página tema Esportes — protegida pelo middleware.
+ * Página tema Esportes — área protegida (layout autenticado).
  * TopicVisitTracker atualiza o cookie com topicId "esportes" (contagem de visitas).
  */
 

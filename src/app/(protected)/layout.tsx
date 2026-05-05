@@ -6,17 +6,29 @@
  * - coluna principal (children = cada página)
  * - InterestBanner à direita
  *
- * Quem impede acesso sem login é o proxy (src/proxy.ts), não este arquivo.
+ * Acesso sem sessão: redirect para /login (Server Component + Supabase — evita proxy na
+ * edge, que em Next 16 + Vercel pode falhar o deploy e devolver 404 em todas as rotas).
  */
 
+import { redirect } from "next/navigation";
 import { AppHeader } from "@/components/AppHeader";
 import { InterestBanner } from "@/components/InterestBanner";
+import { createClient } from "@/lib/supabase/server";
 
-export default function ProtectedLayout({
+export default async function ProtectedLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect("/login");
+  }
+
   return (
     <div className="flex min-h-full flex-1 flex-col">
       <AppHeader />

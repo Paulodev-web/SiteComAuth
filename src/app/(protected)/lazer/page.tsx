@@ -1,5 +1,5 @@
 /**
- * Página tema Lazer — protegida pelo middleware.
+ * Página tema Lazer — área protegida (layout autenticado).
  * TopicVisitTracker atualiza o cookie com topicId "lazer".
  */
 

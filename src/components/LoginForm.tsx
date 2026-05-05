@@ -6,7 +6,7 @@
  * Fluxo:
  * 1) Usuário envia email + senha.
  * 2) signInWithPassword fala com o Auth do Supabase; se OK, os cookies de sessão são gravados no browser.
- * 3) router.push leva para /inicio ou para ?next= (se veio do middleware ao tentar página protegida).
+ * 3) router.push leva para /inicio ou para ?next= (se veio na URL).
  * 4) router.refresh() força o Next a rebuscar dados no servidor com a NOVA sessão (Server Components atualizam).
  */
 

@@ -1,12 +1,22 @@
 /**
  * Rota /cadastro — página pública que só encapsula o CadastroForm (client).
- * O middleware redireciona usuários já logados para /inicio (evita cadastro duplicado na sessão).
+ * Se já existe sessão, redireciona para /inicio.
  */
 
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { CadastroForm } from "@/components/CadastroForm";
+import { createClient } from "@/lib/supabase/server";
 
-export default function CadastroPage() {
+export default async function CadastroPage() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (user) {
+    redirect("/inicio");
+  }
+
   return (
     <div className="flex min-h-full flex-1 flex-col justify-center bg-zinc-50 px-4 py-16 dark:bg-zinc-950">
       <CadastroForm />
