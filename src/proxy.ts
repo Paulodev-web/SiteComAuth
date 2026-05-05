@@ -34,7 +34,7 @@ function isProtectedPath(pathname: string) {
   );
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   /**
    * Resposta padrão: “deixa passar” para a rota pedida.
    * Vamos recriar esse objeto quando o Supabase precisar gravar cookies na resposta.

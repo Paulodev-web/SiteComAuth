@@ -6,7 +6,7 @@
  * - coluna principal (children = cada página)
  * - InterestBanner à direita
  *
- * Quem impede acesso sem login é o middleware.ts, não este arquivo.
+ * Quem impede acesso sem login é o proxy (src/proxy.ts), não este arquivo.
  */
 
 import { AppHeader } from "@/components/AppHeader";
